@@ -5,7 +5,7 @@ from django.db import models
 
 
 class User(models.Model):
-    regno = models.Int(max_length=9, unique=True)
+    regno = models.IntegerField(unique=True)
     email = models.EmailField(unique=True)
     names = models.CharField(max_length=255)
     password = models.CharField(max_length=128)

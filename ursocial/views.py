@@ -1,16 +1,21 @@
 from django.shortcuts import render
+from .forms import UserCreateForm
 
-from django.contrib.auth import get_user_model
+# Create your views here.
+def create_user(request):
+    message = None
+    if request.method == "POST":
+        form = UserCreateForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.set_password(form.cleaned_data["password"])
+            user.save()
+            message = f"Created user: {user.names} ({user.regno})"
+            form = UserCreateForm()  # reset form after saving
+    else:
+        form = UserCreateForm()
 
-User = get_user_model()
-
-
-def create_user_from_data(data: dict):
-    """Create a user from validated/serialized input data."""
-    payload = dict(data)
-    password = payload.pop("password")
-
-    return User.objects.create_user(
-        password=password,
-        **payload,
-    )
+    return render(request, "ursocial/create_user.html", {
+        "form": form,
+        "message": message,
+    })
