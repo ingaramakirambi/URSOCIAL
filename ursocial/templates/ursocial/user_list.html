@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Users</title>
+    <link rel="stylesheet" href="{% static 'ursocial/style.css' %}">
+</head>
+<body>
+    <div class="box">
+        <h2>All Users</h2>
+
+        {% if users %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reg No</th>
+                        <th>Names</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>{{ user.regno }}</td>
+                            <td>{{ user.names }}</td>
+                            <td>{{ user.email }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No users yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

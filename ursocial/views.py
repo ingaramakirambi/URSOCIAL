@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .forms import UserCreateForm
+from .models import User
 
 # Create your views here.
 def create_user(request):
@@ -19,3 +20,8 @@ def create_user(request):
         "form": form,
         "message": message,
     })
+
+
+def user_list(request):
+    users = User.objects.all().order_by("regno")
+    return render(request, "ursocial/user_list.html", {"users": users})
